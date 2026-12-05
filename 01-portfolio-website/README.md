@@ -73,7 +73,13 @@ terraform output route53_name_servers
 
 ### Step 3: Point the domain at Route 53 (in Wix)
 
-In Wix go to **Domains → pandurangabp.in → ⋯ / Advanced → Change name servers** (or "Point to external name servers"). Replace the Wix name servers with the **four** AWS name servers from the output above.
+In Wix ([official guide](https://support.wix.com/en/article/changing-nameserver-ns-records-for-a-wix-domain)):
+
+1. If the domain is assigned to a Wix site, unassign it first.
+2. Go to **Domains → ⋯ (Domain Actions) next to pandurangabp.in → Manage DNS records**.
+3. Scroll to **Nameservers → Use custom nameservers**.
+4. Wix accepts only **two** name servers. Route 53 gives four; enter two with different endings (e.g. the `.com` and the `.org` one) for redundancy.
+5. Click **Continue**, tick the confirmation box, then **Switch nameservers**.
 
 Wait until the change is visible (usually under an hour, sometimes longer):
 

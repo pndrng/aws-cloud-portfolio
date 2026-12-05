@@ -1,5 +1,5 @@
 output "route53_name_servers" {
-  description = "Paste these four into Wix: Domains > pandurangabp.in > Advanced > Change name servers."
+  description = "Wix accepts two: Domains > Domain Actions > Manage DNS records > Nameservers > Use custom nameservers. Pick two with different endings (.com, .net, .org, .co.uk)."
   value       = aws_route53_zone.main.name_servers
 }
 
