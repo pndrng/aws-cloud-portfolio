@@ -67,7 +67,7 @@ terraform init
 ### Step 2: Create the Route 53 hosted zone first
 
 ```bash
-terraform apply -target=aws_route53_zone.main
+terraform apply "-target=aws_route53_zone.main"   # quotes needed in PowerShell
 terraform output route53_name_servers
 ```
 
