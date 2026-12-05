@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduranga B P · Cloud &amp; Data Engineering Portfolio</title>
+  <meta name="description" content="AWS cloud and data engineering projects by Panduranga B P.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AWS · Cloud Architecture · Data Engineering</p>
+      <h1>Panduranga B P</h1>
+      <p class="lead">I design and build cloud systems on AWS, from highly available web
+        architectures to serverless data pipelines, with everything defined as code.</p>
+      <nav class="links">
+        <a href="https://github.com/pndrng/aws-cloud-portfolio">GitHub</a>
+        <!-- TODO: add your LinkedIn URL -->
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="status live">Live</span>
+          <h3>01 · This website</h3>
+          <p>Static site on S3 behind CloudFront with HTTPS (ACM) and Route 53 DNS. A serverless
+            visitor counter (API Gateway, Lambda, DynamoDB). Built with Terraform and deployed by
+            GitHub Actions via OIDC.</p>
+          <a href="https://github.com/pndrng/aws-cloud-portfolio/tree/main/01-portfolio-website">Code &amp; architecture →</a>
+        </article>
+        <article class="card">
+          <span class="status planned">Planned</span>
+          <h3>02 · Highly available 3-tier web app</h3>
+          <p>Custom VPC across two AZs, ALB, Auto Scaling, RDS Multi-AZ and ElastiCache.</p>
+        </article>
+        <article class="card">
+          <span class="status planned">Planned</span>
+          <h3>03 · Serverless event-driven app</h3>
+          <p>S3 events, Lambda, SQS/SNS fan-out, DynamoDB and Cognito authentication.</p>
+        </article>
+        <article class="card">
+          <span class="status planned">Planned</span>
+          <h3>04 · Data lake pipeline</h3>
+          <p>Raw → clean → curated zones on S3, Glue PySpark to Parquet, Athena, Step Functions.</p>
+        </article>
+        <article class="card">
+          <span class="status planned">Planned</span>
+          <h3>05 · Real-time streaming pipeline</h3>
+          <p>Kinesis Data Streams and Firehose into S3, Lambda processing, Athena queries.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li><strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong> · in progress</li>
+        <li><strong>AWS Certified Data Engineer – Associate (DEA-C01)</strong> · planned</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Served from Amazon S3 + CloudFront · <span id="visits">…</span> visits</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

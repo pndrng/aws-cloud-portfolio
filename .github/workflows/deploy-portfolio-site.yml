@@ -1,0 +1,39 @@
+name: Deploy portfolio site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "01-portfolio-website/site/**"
+      - ".github/workflows/deploy-portfolio-site.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write # lets the job request an OIDC token for AWS
+  contents: read
+
+concurrency:
+  group: deploy-portfolio-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Skipped until the repository variables are set (README, step 5).
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload site to S3
+        run: aws s3 sync 01-portfolio-website/site/ "s3://${{ vars.SITE_BUCKET }}/" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" \
+            --paths "/*"
