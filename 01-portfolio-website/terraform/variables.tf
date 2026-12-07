@@ -44,3 +44,24 @@ variable "monthly_budget_usd" {
   type        = string
   default     = "5"
 }
+
+variable "hosting" {
+  description = <<-EOT
+    Where the site is served from:
+    "cloudfront"   = S3 + CloudFront (the target architecture)
+    "github_pages" = temporary fallback while CloudFront is unavailable (e.g. account verification pending)
+  EOT
+  type        = string
+  default     = "cloudfront"
+
+  validation {
+    condition     = contains(["cloudfront", "github_pages"], var.hosting)
+    error_message = "hosting must be \"cloudfront\" or \"github_pages\"."
+  }
+}
+
+variable "github_pages_host" {
+  description = "GitHub Pages host name for the www CNAME when hosting = \"github_pages\"."
+  type        = string
+  default     = "pndrng.github.io"
+}

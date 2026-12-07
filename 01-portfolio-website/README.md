@@ -117,10 +117,28 @@ terraform destroy
 
 Versioned objects may also need deleting from the S3 console (**Empty bucket**) before `destroy` succeeds. Switch the Wix name servers back to Wix's if you stop using AWS DNS.
 
+## Temporary hosting on GitHub Pages
+
+New or unverified AWS accounts can get `AccessDenied: Your account must be verified before you can add new CloudFront resources`. Until AWS Support verifies the account, the site can be served from GitHub Pages with the same domain and DNS:
+
+1. In `terraform.tfvars` add `hosting = "github_pages"`, then run `terraform apply`. This points the domain at GitHub Pages instead of CloudFront.
+2. In GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. In GitHub, go to **Settings → Secrets and variables → Actions → Variables** and add `SITE_HOSTING` = `github_pages`.
+4. Go to **Actions → Deploy site to GitHub Pages (temporary) → Run workflow**.
+5. Go back to **Settings → Pages → Custom domain**, enter `pandurangabp.in` and click **Save**. Once the DNS check passes, tick **Enforce HTTPS**. The certificate can take up to an hour.
+
+The visitor counter stays hidden on GitHub Pages, because its API lives behind CloudFront.
+
+**Switching to CloudFront after verification:**
+1. Remove the custom domain under **Settings → Pages** and set **Source** to *None* (or unpublish the site).
+2. Set `hosting = "cloudfront"` (or delete the line), then run `terraform apply`.
+3. Change `SITE_HOSTING` to `aws`, finish step 5 above (the AWS GitHub variables), then run **Deploy portfolio site**.
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
+| `AccessDenied: Your account must be verified before you can add new CloudFront resources` | Open an **Account and billing** support case including the error. Meanwhile use the GitHub Pages fallback above |
 | `terraform apply` sits at `aws_acm_certificate_validation` | The Wix name-server change hasn't propagated yet. Wait, or re-run `apply` later (it times out after about 75 minutes) |
 | `EntityAlreadyExists` for the OIDC provider | Your account already has one: set `create_github_oidc_provider = false` in `terraform.tfvars` |
 | Visitor count shows "–" | Check the Lambda's CloudWatch logs at `/aws/lambda/portfolio-website-counter` |

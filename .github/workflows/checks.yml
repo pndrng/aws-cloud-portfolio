@@ -24,6 +24,7 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
+      - run: terraform test
 
   lambda-tests:
     runs-on: ubuntu-latest

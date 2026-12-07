@@ -51,6 +51,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "site" {
 
 # Only this CloudFront distribution may read the bucket (Origin Access Control).
 resource "aws_s3_bucket_policy" "site" {
+  count  = local.use_cloudfront ? 1 : 0
   bucket = aws_s3_bucket.site.id
   policy = jsonencode({
     Version = "2012-10-17"
@@ -61,7 +62,7 @@ resource "aws_s3_bucket_policy" "site" {
       Action    = "s3:GetObject"
       Resource  = "${aws_s3_bucket.site.arn}/*"
       Condition = {
-        StringEquals = { "AWS:SourceArn" = aws_cloudfront_distribution.site.arn }
+        StringEquals = { "AWS:SourceArn" = aws_cloudfront_distribution.site[0].arn }
       }
     }]
   })
@@ -99,6 +100,7 @@ locals {
 }
 
 resource "aws_cloudfront_distribution" "site" {
+  count               = local.use_cloudfront ? 1 : 0
   enabled             = true
   is_ipv6_enabled     = true
   http_version        = "http2and3"

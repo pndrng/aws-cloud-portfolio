@@ -40,7 +40,7 @@ resource "aws_iam_role_policy" "github_deploy" {
   role = aws_iam_role.github_deploy.id
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
+    Statement = concat([
       {
         Effect   = "Allow"
         Action   = ["s3:ListBucket"]
@@ -50,12 +50,13 @@ resource "aws_iam_role_policy" "github_deploy" {
         Effect   = "Allow"
         Action   = ["s3:PutObject", "s3:DeleteObject", "s3:GetObject"]
         Resource = "${aws_s3_bucket.site.arn}/*"
-      },
-      {
+      }
+      ], [
+      for d in aws_cloudfront_distribution.site : {
         Effect   = "Allow"
         Action   = ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]
-        Resource = aws_cloudfront_distribution.site.arn
+        Resource = d.arn
       }
-    ]
+    ])
   })
 }
